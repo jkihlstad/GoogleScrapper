@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Lead Scraper - Dashboard</title>
+    <style>
+:root {
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: var(--line-height-normal);
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-32);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.nav-item {
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-base);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.nav-item:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.nav-item.active {
+  background-color: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-32);
+}
+
+.page-header {
+  margin-bottom: var(--space-32);
+}
+
+.page-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+.page-subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-20);
+  margin-bottom: var(--space-32);
+}
+
+.stat-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+}
+
+.stat-value {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.stat-change {
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.stat-change.positive {
+  color: var(--color-success);
+}
+
+.stat-change.negative {
+  color: var(--color-error);
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-20);
+  margin-bottom: var(--space-32);
+}
+
+.chart-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-20);
+}
+
+.chart-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.chart-filter {
+  padding: var(--space-6) var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.chart-container {
+  width: 100%;
+  height: 300px;
+  position: relative;
+}
+
+.map-container {
+  grid-column: 1 / -1;
+  height: 500px;
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+  background: var(--color-secondary);
+  border-radius: var(--radius-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  gap: var(--space-8);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.form-group {
+  margin-bottom: var(--space-20);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-12);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-outline);
+}
+
+.scraper-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-20);
+  margin-bottom: var(--space-24);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  gap: var(--space-6);
+}
+
+.status-badge.success {
+  background-color: rgba(var(--color-success-rgb), 0.15);
+  color: var(--color-success);
+  border: 1px solid rgba(var(--color-success-rgb), 0.25);
+}
+
+.status-badge.error {
+  background-color: rgba(var(--color-error-rgb), 0.15);
+  color: var(--color-error);
+  border: 1px solid rgba(var(--color-error-rgb), 0.25);
+}
+
+.status-badge.running {
+  background-color: rgba(var(--color-info-rgb), 0.15);
+  color: var(--color-info);
+  border: 1px solid rgba(var(--color-info-rgb), 0.25);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-card-border);
+}
+
+.data-table th,
+.data-table td {
+  padding: var(--space-12) var(--space-16);
+  text-align: left;
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+.data-table th {
+  background-color: var(--color-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover {
+  background-color: var(--color-secondary);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: var(--space-12);
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width var(--duration-normal) var(--ease-standard);
+}
+
+.log-container {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  max-height: 400px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: var(--font-size-sm);
+}
+
+.log-entry {
+  padding: var(--space-6) 0;
+  display: flex;
+  gap: var(--space-12);
+}
+
+.log-time {
+  color: var(--color-text-secondary);
+  min-width: 80px;
+}
+
+.log-message {
+  color: var(--color-text);
+}
+
+.settings-section {
+  margin-bottom: var(--space-32);
+}
+
+.settings-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-16);
+  color: var(--color-text);
+}
+
+.hidden {
+  display: none;
+}
+
+.pie-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-20);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-sm);
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-sm);
+}
+
+.legend-label {
+  flex: 1;
+  color: var(--color-text);
+}
+
+.legend-value {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.us-map-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.state {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.state:hover {
+  opacity: 0.7;
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                Lead Scraper
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    Dashboard
+                </li>
+                <li class="nav-item" data-page="pull-leads">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Pull Leads
+                </li>
+                <li class="nav-item" data-page="import-export">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <line x1="9" y1="15" x2="15" y2="15"/>
+                    </svg>
+                    Import/Export
+                </li>
+                <li class="nav-item" data-page="settings">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6m5.2-13.2l-1.4 1.4M8.2 14.8l-1.4 1.4M23 12h-6m-6 0H5m13.2 5.2l-1.4-1.4M8.2 9.2L6.8 7.8"/>
+                    </svg>
+                    Settings
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Overview of your lead scraping activity</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Leads</div>
+                        <div class="stat-value" id="total-leads">1,247</div>
+                        <div class="stat-change positive">
+                            <span>↑</span>
+                            <span>12.5% from last week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">This Week</div>
+                        <div class="stat-value" id="week-leads">342</div>
+                        <div class="stat-change positive">
+                            <span>↑</span>
+                            <span>8.2% from last week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Today</div>
+                        <div class="stat-value" id="today-leads">87</div>
+                        <div class="stat-change positive">
+                            <span>↑</span>
+                            <span>23% from yesterday</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Success Rate</div>
+                        <div class="stat-value">94.2%</div>
+                        <div class="stat-change positive">
+                            <span>↑</span>
+                            <span>2.1% improvement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h2 class="chart-title">Leads Scraped Over Time</h2>
+                            <select class="chart-filter" id="time-filter">
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="leads-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h2 class="chart-title">Business Types</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="pie-chart"></canvas>
+                        </div>
+                        <div class="pie-chart-legend" id="pie-legend"></div>
+                    </div>
+                </div>
+
+                <div class="chart-card map-container">
+                    <div class="chart-header">
+                        <h2 class="chart-title">Geographic Distribution - US Heatmap</h2>
+                    </div>
+                    <div class="map-canvas">
+                        <svg id="us-map" class="us-map-svg" viewBox="0 0 960 600"></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pull Leads Page -->
+            <div id="pull-leads-page" class="page hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Pull Leads</h1>
+                    <p class="page-subtitle">Configure and run Google Business scraper</p>
+                </div>
+
+                <div class="chart-card">
+                    <h2 class="chart-title">Scraper Configuration</h2>
+                    <div class="scraper-controls">
+                        <div class="form-group">
+                            <label class="form-label" for="search-query">Google Search Query</label>
+                            <input type="text" id="search-query" class="form-control" placeholder="e.g., HVAC companies in Los Angeles">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="max-results">Max Results</label>
+                            <input type="number" id="max-results" class="form-control" value="100" min="1" max="500">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="location">Location Filter (Optional)</label>
+                            <input type="text" id="location" class="form-control" placeholder="e.g., California, USA">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="business-type">Business Type Filter (Optional)</label>
+                            <input type="text" id="business-type" class="form-control" placeholder="e.g., Restaurant, HVAC">
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="start-scrape">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            Start Scraping
+                        </button>
+                        <button class="btn btn-secondary" id="stop-scrape" disabled>
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="6" y="6" width="12" height="12"/>
+                            </svg>
+                            Stop
+                        </button>
+                    </div>
+
+                    <div style="margin-top: var(--space-24);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-12);">
+                            <span class="stat-label">Scraping Status:</span>
+                            <span class="status-badge success" id="scrape-status">Ready</span>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-8);">
+                                <span class="form-label">Progress</span>
+                                <span class="form-label" id="progress-text">0 / 0</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card" style="margin-top: var(--space-24);">
+                    <h2 class="chart-title">Scraping Log</h2>
+                    <div class="log-container" id="scrape-log">
+                        <div class="log-entry">
+                            <span class="log-time">00:00:00</span>
+                            <span class="log-message">System ready. Configure search and click "Start Scraping".</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card" style="margin-top: var(--space-24);">
+                    <div class="chart-header">
+                        <h2 class="chart-title">Recent Leads</h2>
+                        <span class="stat-label" id="recent-count">0 leads</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table" id="recent-leads-table">
+                            <thead>
+                                <tr>
+                                    <th>Business Name</th>
+                                    <th>Type</th>
+                                    <th>Phone</th>
+                                    <th>Website</th>
+                                    <th>Location</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-leads-body">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--color-text-secondary);">No leads yet. Start scraping to see results.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Import/Export Page -->
+            <div id="import-export-page" class="page hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Import/Export</h1>
+                    <p class="page-subtitle">Manage your lead data</p>
+                </div>
+
+                <div class="stats-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="chart-card">
+                        <h2 class="chart-title">Export Leads</h2>
+                        <p class="page-subtitle" style="margin-bottom: var(--space-20);">Download your scraped leads in various formats</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="export-format">Export Format</label>
+                            <select id="export-format" class="form-control">
+                                <option value="csv">CSV (Comma-Separated)</option>
+                                <option value="json">JSON</option>
+                                <option value="xlsx">Excel (XLSX)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="date-range">Date Range</label>
+                            <select id="date-range" class="form-control">
+                                <option value="all">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary" id="export-btn" style="width: 100%;">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Export Data
+                        </button>
+                    </div>
+
+                    <div class="chart-card">
+                        <h2 class="chart-title">Import Leads</h2>
+                        <p class="page-subtitle" style="margin-bottom: var(--space-20);">Import existing lead data from file</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="import-file">Select File</label>
+                            <input type="file" id="import-file" class="form-control" accept=".csv,.json,.xlsx">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Import Options</label>
+                            <div style="display: flex; flex-direction: column; gap: var(--space-8);">
+                                <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                    <input type="checkbox" id="skip-duplicates" checked>
+                                    <span>Skip duplicate entries</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                    <input type="checkbox" id="validate-data" checked>
+                                    <span>Validate phone numbers</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" id="import-btn" style="width: 100%;">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Import Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-card" style="margin-top: var(--space-24);">
+                    <div class="chart-header">
+                        <h2 class="chart-title">All Leads Database</h2>
+                        <div style="display: flex; gap: var(--space-12);">
+                            <input type="text" id="search-leads" class="form-control" placeholder="Search leads..." style="width: 300px;">
+                            <button class="btn btn-secondary" id="clear-all">
+                                Clear All
+                            </button>
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table" id="all-leads-table">
+                            <thead>
+                                <tr>
+                                    <th>Business Name</th>
+                                    <th>Type</th>
+                                    <th>Phone</th>
+                                    <th>Website</th>
+                                    <th>Location</th>
+                                    <th>Date Added</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-leads-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Configure scraper behavior and preferences</p>
+                </div>
+
+                <div class="chart-card">
+                    <div class="settings-section">
+                        <h3 class="settings-title">Scraper Settings</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="request-delay">Request Delay (seconds)</label>
+                            <input type="number" id="request-delay" class="form-control" value="2" min="0.5" max="10" step="0.5">
+                            <p class="page-subtitle" style="margin-top: var(--space-4);">Time to wait between requests to avoid rate limiting</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="max-retries">Max Retries</label>
+                            <input type="number" id="max-retries" class="form-control" value="3" min="1" max="10">
+                            <p class="page-subtitle" style="margin-top: var(--space-4);">Number of retry attempts for failed requests</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="timeout">Request Timeout (seconds)</label>
+                            <input type="number" id="timeout" class="form-control" value="30" min="10" max="120">
+                            <p class="page-subtitle" style="margin-top: var(--space-4);">Maximum time to wait for a response</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-title">Data Collection</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: var(--space-12);">
+                            <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                <input type="checkbox" id="collect-reviews" checked>
+                                <span>Collect review count and ratings</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                <input type="checkbox" id="collect-hours" checked>
+                                <span>Collect business hours</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                <input type="checkbox" id="collect-social">
+                                <span>Collect social media links</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                <input type="checkbox" id="collect-images">
+                                <span>Collect business images</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-title">Notifications</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: var(--space-12);">
+                            <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                <input type="checkbox" id="notify-complete" checked>
+                                <span>Notify when scraping completes</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                <input type="checkbox" id="notify-errors" checked>
+                                <span>Notify on errors</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                                <input type="checkbox" id="sound-alerts">
+                                <span>Enable sound alerts</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="save-settings">
+                            Save Settings
+                        </button>
+                        <button class="btn btn-secondary" id="reset-settings">
+                            Reset to Defaults
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+// Sample data storage
+let leadsData = [
+    { name: "ABC Plumbing Co", type: "Plumbing", phone: "(555) 123-4567", website: "abcplumbing.com", location: "Los Angeles, CA", state: "CA", date: "2025-10-20" },
+    { name: "Quick HVAC Services", type: "HVAC", phone: "(555) 234-5678", website: "quickhvac.com", location: "Houston, TX", state: "TX", date: "2025-10-21" },
+    { name: "Elite Roofing LLC", type: "Roofing", phone: "(555) 345-6789", website: "eliteroofing.com", location: "Phoenix, AZ", state: "AZ", date: "2025-10-22" },
+    { name: "Perfect Cleaners", type: "Cleaning", phone: "(555) 456-7890", website: "perfectcleaners.com", location: "Philadelphia, PA", state: "PA", date: "2025-10-22" },
+    { name: "Green Lawn Care", type: "Landscaping", phone: "(555) 567-8901", website: "greenlawn.com", location: "San Antonio, TX", state: "TX", date: "2025-10-23" },
+    { name: "Pro Electricians", type: "Electrical", phone: "(555) 678-9012", website: "proelectric.com", location: "San Diego, CA", state: "CA", date: "2025-10-23" },
+    { name: "Reliable Plumbing", type: "Plumbing", phone: "(555) 789-0123", website: "reliableplumb.com", location: "Dallas, TX", state: "TX", date: "2025-10-24" },
+    { name: "Cool Air HVAC", type: "HVAC", phone: "(555) 890-1234", website: "coolairhvac.com", location: "San Jose, CA", state: "CA", date: "2025-10-24" }
+];
+
+// State counts for heatmap
+let stateLeadCounts = {
+    CA: 3, TX: 3, AZ: 1, PA: 1, NY: 5, FL: 8, IL: 2, OH: 1, WA: 2, MA: 1
+};
+
+// Navigation
+const navItems = document.querySelectorAll('.nav-item');
+const pages = document.querySelectorAll('.page');
+
+navItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const targetPage = item.dataset.page;
+        
+        navItems.forEach(nav => nav.classList.remove('active'));
+        item.classList.add('active');
+        
+        pages.forEach(page => page.classList.add('hidden'));
+        document.getElementById(`${targetPage}-page`).classList.remove('hidden');
+        
+        if (targetPage === 'dashboard') {
+            renderCharts();
+        } else if (targetPage === 'import-export') {
+            renderAllLeads();
+        }
+    });
+});
+
+// Bar Chart for leads over time
+function renderBarChart() {
+    const canvas = document.getElementById('leads-chart');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    
+    const filter = document.getElementById('time-filter').value;
+    let labels, data;
+    
+    if (filter === 'week') {
+        labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        data = [45, 52, 38, 65, 73, 48, 21];
+    } else if (filter === 'month') {
+        labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+        data = [234, 289, 312, 342];
+    } else {
+        labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
+        data = [87, 112, 145, 134, 156, 178, 165, 189, 201, 223];
+    }
+    
+    const padding = 40;
+    const chartWidth = canvas.width - padding * 2;
+    const chartHeight = canvas.height - padding * 2;
+    const barWidth = chartWidth / labels.length * 0.7;
+    const maxValue = Math.max(...data);
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Get computed color
+    const computedStyle = getComputedStyle(document.documentElement);
+    const primaryColor = computedStyle.getPropertyValue('--color-primary').trim();
+    const textColor = computedStyle.getPropertyValue('--color-text-secondary').trim();
+    const borderColor = computedStyle.getPropertyValue('--color-border').trim();
+    
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 1;
+    
+    // Draw axes
+    ctx.beginPath();
+    ctx.moveTo(padding, padding);
+    ctx.lineTo(padding, canvas.height - padding);
+    ctx.lineTo(canvas.width - padding, canvas.height - padding);
+    ctx.stroke();
+    
+    // Draw bars
+    data.forEach((value, index) => {
+        const x = padding + (chartWidth / labels.length) * index + (chartWidth / labels.length - barWidth) / 2;
+        const barHeight = (value / maxValue) * chartHeight;
+        const y = canvas.height - padding - barHeight;
+        
+        ctx.fillStyle = primaryColor;
+        ctx.fillRect(x, y, barWidth, barHeight);
+        
+        // Labels
+        ctx.fillStyle = textColor;
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(labels[index], x + barWidth / 2, canvas.height - padding + 20);
+    });
+}
+
+// Pie Chart for business types
+function renderPieChart() {
+    const canvas = document.getElementById('pie-chart');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    
+    const types = {};
+    leadsData.forEach(lead => {
+        types[lead.type] = (types[lead.type] || 0) + 1;
+    });
+    
+    const colors = ['#21808D', '#E68161', '#A84B2F', '#32B8C6', '#2DA6B2', '#1D7480'];
+    const data = Object.entries(types);
+    const total = data.reduce((sum, [, count]) => sum + count, 0);
+    
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = Math.min(centerX, centerY) - 20;
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    let startAngle = -Math.PI / 2;
+    
+    data.forEach(([type, count], index) => {
+        const sliceAngle = (count / total) * Math.PI * 2;
+        const endAngle = startAngle + sliceAngle;
+        
+        ctx.fillStyle = colors[index % colors.length];
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fill();
+        
+        startAngle = endAngle;
+    });
+    
+    // Render legend
+    const legend = document.getElementById('pie-legend');
+    legend.innerHTML = '';
+    data.forEach(([type, count], index) => {
+        const percentage = ((count / total) * 100).toFixed(1);
+        legend.innerHTML += `
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: ${colors[index % colors.length]}"></div>
+                <span class="legend-label">${type}</span>
+                <span class="legend-value">${count} (${percentage}%)</span>
+            </div>
+        `;
+    });
+}
+
+// US Heatmap
+function renderUSMap() {
+    const svg = document.getElementById('us-map');
+    
+    // Simplified US states for demonstration
+    const states = [
+        { id: 'CA', name: 'California', path: 'M120,250 L100,280 L90,320 L110,340 L150,330 L160,300 L140,260 Z' },
+        { id: 'TX', name: 'Texas', path: 'M400,340 L380,400 L420,450 L480,440 L500,400 L470,340 Z' },
+        { id: 'FL', name: 'Florida', path: 'M720,420 L700,480 L740,520 L760,500 L750,440 Z' },
+        { id: 'NY', name: 'New York', path: 'M800,160 L780,190 L810,210 L830,180 Z' },
+        { id: 'AZ', name: 'Arizona', path: 'M200,340 L180,380 L210,400 L240,380 L230,340 Z' },
+        { id: 'PA', name: 'Pennsylvania', path: 'M760,200 L740,220 L770,240 L790,220 Z' },
+        { id: 'IL', name: 'Illinois', path: 'M560,240 L540,280 L570,300 L590,270 Z' },
+        { id: 'OH', name: 'Ohio', path: 'M670,230 L650,260 L680,280 L700,250 Z' },
+        { id: 'WA', name: 'Washington', path: 'M100,80 L80,120 L120,140 L140,100 Z' },
+        { id: 'MA', name: 'Massachusetts', path: 'M840,160 L830,175 L850,185 L860,170 Z' }
+    ];
+    
+    const maxCount = Math.max(...Object.values(stateLeadCounts));
+    
+    svg.innerHTML = '';
+    
+    states.forEach(state => {
+        const count = stateLeadCounts[state.id] || 0;
+        const intensity = count / maxCount;
+        
+        // Color from light teal to dark teal based on lead count
+        const r = Math.round(50 + (33 - 50) * intensity);
+        const g = Math.round(184 + (128 - 184) * intensity);
+        const b = Math.round(198 + (141 - 198) * intensity);
+        
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', state.path);
+        path.setAttribute('fill', `rgb(${r}, ${g}, ${b})`);
+        path.setAttribute('class', 'state');
+        path.setAttribute('data-state', state.id);
+        path.setAttribute('data-count', count);
+        
+        path.addEventListener('mouseenter', function() {
+            const tooltip = `${state.name}: ${count} leads`;
+            path.innerHTML = `<title>${tooltip}</title>`;
+        });
+        
+        svg.appendChild(path);
+    });
+}
+
+function renderCharts() {
+    renderBarChart();
+    renderPieChart();
+    renderUSMap();
+}
+
+document.getElementById('time-filter').addEventListener('change', renderBarChart);
+
+// Pull Leads Page
+let isScrapingActive = false;
+let scrapingProgress = 0;
+let scrapingTotal = 0;
+
+document.getElementById('start-scrape').addEventListener('click', function() {
+    const query = document.getElementById('search-query').value;
+    const maxResults = parseInt(document.getElementById('max-results').value);
+    
+    if (!query) {
+        alert('Please enter a search query');
+        return;
+    }
+    
+    isScrapingActive = true;
+    scrapingProgress = 0;
+    scrapingTotal = maxResults;
+    
+    document.getElementById('start-scrape').disabled = true;
+    document.getElementById('stop-scrape').disabled = false;
+    
+    const statusBadge = document.getElementById('scrape-status');
+    statusBadge.textContent = 'Running';
+    statusBadge.className = 'status-badge running';
+    
+    addLog('Scraping started...');
+    addLog(`Query: "${query}"`);
+    addLog(`Target: ${maxResults} results`);
+    
+    simulateScraping(maxResults);
+});
+
+document.getElementById('stop-scrape').addEventListener('click', function() {
+    isScrapingActive = false;
+    document.getElementById('start-scrape').disabled = false;
+    document.getElementById('stop-scrape').disabled = true;
+    
+    const statusBadge = document.getElementById('scrape-status');
+    statusBadge.textContent = 'Stopped';
+    statusBadge.className = 'status-badge error';
+    
+    addLog('Scraping stopped by user');
+});
+
+function simulateScraping(total) {
+    if (!isScrapingActive || scrapingProgress >= total) {
+        isScrapingActive = false;
+        document.getElementById('start-scrape').disabled = false;
+        document.getElementById('stop-scrape').disabled = true;
+        
+        const statusBadge = document.getElementById('scrape-status');
+        statusBadge.textContent = 'Complete';
+        statusBadge.className = 'status-badge success';
+        
+        addLog('Scraping completed successfully');
+        return;
+    }
+    
+    setTimeout(() => {
+        scrapingProgress += Math.floor(Math.random() * 3) + 1;
+        if (scrapingProgress > total) scrapingProgress = total;
+        
+        const percentage = (scrapingProgress / total) * 100;
+        document.getElementById('progress-fill').style.width = `${percentage}%`;
+        document.getElementById('progress-text').textContent = `${scrapingProgress} / ${total}`;
+        
+        if (Math.random() > 0.7) {
+            const mockLead = generateMockLead();
+            leadsData.push(mockLead);
+            addRecentLead(mockLead);
+            addLog(`Found: ${mockLead.name}`);
+            
+            updateStats();
+        }
+        
+        simulateScraping(total);
+    }, 800);
+}
+
+function generateMockLead() {
+    const types = ['HVAC', 'Plumbing', 'Electrical', 'Roofing', 'Landscaping', 'Cleaning'];
+    const cities = ['Los Angeles, CA', 'Houston, TX', 'Phoenix, AZ', 'Philadelphia, PA', 'San Antonio, TX'];
+    const states = ['CA', 'TX', 'AZ', 'PA'];
+    
+    const type = types[Math.floor(Math.random() * types.length)];
+    const location = cities[Math.floor(Math.random() * cities.length)];
+    const state = states[Math.floor(Math.random() * states.length)];
+    
+    stateLeadCounts[state] = (stateLeadCounts[state] || 0) + 1;
+    
+    return {
+        name: `${type} Company ${Math.floor(Math.random() * 1000)}`,
+        type: type,
+        phone: `(555) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`,
+        website: `company${Math.floor(Math.random() * 1000)}.com`,
+        location: location,
+        state: state,
+        date: new Date().toISOString().split('T')[0]
+    };
+}
+
+function addRecentLead(lead) {
+    const tbody = document.getElementById('recent-leads-body');
+    
+    if (tbody.querySelector('td[colspan]')) {
+        tbody.innerHTML = '';
+    }
+    
+    const row = tbody.insertRow(0);
+    row.innerHTML = `
+        <td>${lead.name}</td>
+        <td>${lead.type}</td>
+        <td>${lead.phone}</td>
+        <td><a href="https://${lead.website}" target="_blank" style="color: var(--color-primary)">${lead.website}</a></td>
+        <td>${lead.location}</td>
+    `;
+    
+    document.getElementById('recent-count').textContent = `${tbody.rows.length} leads`;
+}
+
+function addLog(message) {
+    const logContainer = document.getElementById('scrape-log');
+    const time = new Date().toLocaleTimeString();
+    
+    const entry = document.createElement('div');
+    entry.className = 'log-entry';
+    entry.innerHTML = `
+        <span class="log-time">${time}</span>
+        <span class="log-message">${message}</span>
+    `;
+    
+    logContainer.appendChild(entry);
+    logContainer.scrollTop = logContainer.scrollHeight;
+}
+
+function updateStats() {
+    document.getElementById('total-leads').textContent = leadsData.length.toLocaleString();
+}
+
+// Import/Export Page
+document.getElementById('export-btn').addEventListener('click', function() {
+    const format = document.getElementById('export-format').value;
+    const dateRange = document.getElementById('date-range').value;
+    
+    let filteredData = leadsData;
+    
+    if (dateRange === 'today') {
+        const today = new Date().toISOString().split('T')[0];
+        filteredData = leadsData.filter(lead => lead.date === today);
+    } else if (dateRange === 'week') {
+        const weekAgo = new Date();
+        weekAgo.setDate(weekAgo.getDate() - 7);
+        filteredData = leadsData.filter(lead => new Date(lead.date) >= weekAgo);
+    }
+    
+    let content, filename, mimeType;
+    
+    if (format === 'csv') {
+        content = 'Business Name,Type,Phone,Website,Location,Date\n';
+        filteredData.forEach(lead => {
+            content += `"${lead.name}","${lead.type}","${lead.phone}","${lead.website}","${lead.location}","${lead.date}"\n`;
+        });
+        filename = 'leads_export.csv';
+        mimeType = 'text/csv';
+    } else if (format === 'json') {
+        content = JSON.stringify(filteredData, null, 2);
+        filename = 'leads_export.json';
+        mimeType = 'application/json';
+    } else {
+        alert('Excel export requires additional libraries. CSV format recommended.');
+        return;
+    }
+    
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    alert(`Exported ${filteredData.length} leads as ${format.toUpperCase()}`);
+});
+
+document.getElementById('import-btn').addEventListener('click', function() {
+    const fileInput = document.getElementById('import-file');
+    
+    if (!fileInput.files.length) {
+        alert('Please select a file to import');
+        return;
+    }
+    
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+    
+    reader.onload = function(e) {
+        try {
+            const content = e.target.result;
+            let imported = [];
+            
+            if (file.name.endsWith('.json')) {
+                imported = JSON.parse(content);
+            } else if (file.name.endsWith('.csv')) {
+                const lines = content.split('\n');
+                lines.slice(1).forEach(line => {
+                    if (line.trim()) {
+                        const [name, type, phone, website, location, date] = line.split(',').map(s => s.replace(/"/g, '').trim());
+                        imported.push({ name, type, phone, website, location, date: date || new Date().toISOString().split('T')[0], state: 'CA' });
+                    }
+                });
+            }
+            
+            const skipDuplicates = document.getElementById('skip-duplicates').checked;
+            let added = 0;
+            
+            imported.forEach(lead => {
+                if (skipDuplicates) {
+                    const exists = leadsData.some(existing => 
+                        existing.name === lead.name && existing.phone === lead.phone
+                    );
+                    if (!exists) {
+                        leadsData.push(lead);
+                        added++;
+                    }
+                } else {
+                    leadsData.push(lead);
+                    added++;
+                }
+            });
+            
+            alert(`Successfully imported ${added} leads`);
+            updateStats();
+            renderAllLeads();
+        } catch (error) {
+            alert('Error importing file: ' + error.message);
+        }
+    };
+    
+    reader.readAsText(file);
+});
+
+document.getElementById('clear-all').addEventListener('click', function() {
+    if (confirm('Are you sure you want to delete all leads? This cannot be undone.')) {
+        leadsData = [];
+        stateLeadCounts = {};
+        updateStats();
+        renderAllLeads();
+        document.getElementById('recent-leads-body').innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--color-text-secondary);">No leads yet. Start scraping to see results.</td></tr>';
+        alert('All leads have been deleted');
+    }
+});
+
+function renderAllLeads() {
+    const tbody = document.getElementById('all-leads-body');
+    tbody.innerHTML = '';
+    
+    if (leadsData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--color-text-secondary);">No leads in database</td></tr>';
+        return;
+    }
+    
+    leadsData.forEach(lead => {
+        const row = tbody.insertRow();
+        row.innerHTML = `
+            <td>${lead.name}</td>
+            <td>${lead.type}</td>
+            <td>${lead.phone}</td>
+            <td><a href="https://${lead.website}" target="_blank" style="color: var(--color-primary)">${lead.website}</a></td>
+            <td>${lead.location}</td>
+            <td>${lead.date}</td>
+        `;
+    });
+}
+
+document.getElementById('search-leads').addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const rows = document.querySelectorAll('#all-leads-body tr');
+    
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+});
+
+// Settings Page
+document.getElementById('save-settings').addEventListener('click', function() {
+    alert('Settings saved successfully!');
+});
+
+document.getElementById('reset-settings').addEventListener('click', function() {
+    if (confirm('Reset all settings to default values?')) {
+        document.getElementById('request-delay').value = 2;
+        document.getElementById('max-retries').value = 3;
+        document.getElementById('timeout').value = 30;
+        document.getElementById('collect-reviews').checked = true;
+        document.getElementById('collect-hours').checked = true;
+        document.getElementById('collect-social').checked = false;
+        document.getElementById('collect-images').checked = false;
+        document.getElementById('notify-complete').checked = true;
+        document.getElementById('notify-errors').checked = true;
+        document.getElementById('sound-alerts').checked = false;
+        alert('Settings reset to defaults');
+    }
+});
+
+// Initialize
+renderCharts();
+updateStats();
+    </script>
+</body>
+</html>
